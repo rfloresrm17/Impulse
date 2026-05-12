@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>IMPULSE — Entrenamiento & Nutrición</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#080808;--s1:#131313;--s2:#1C1C1C;--s3:#262626;
+  --acc:#CCFF00;--acc2:#FF3F20;
+  --t1:#F0F0F0;--t2:#999;--t3:#555;
+  --bd:rgba(255,255,255,0.07);--bd2:rgba(255,255,255,0.13);
+  --r:12px;--rl:20px
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--t1);font-family:'Outfit',sans-serif;font-weight:400;line-height:1.6;overflow-x:hidden}
+.d{font-family:'Bebas Neue',sans-serif;letter-spacing:.02em;line-height:.92}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:1.1rem 2.5rem;display:flex;align-items:center;justify-content:space-between;background:rgba(8,8,8,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--bd);transition:.3s}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:.12em;color:var(--t1);text-decoration:none}
+.logo em{color:var(--acc);font-style:normal}
+.nav-links{display:flex;align-items:center;gap:2.2rem;list-style:none}
+.nav-links a{color:var(--t2);text-decoration:none;font-size:.88rem;font-weight:500;transition:color .2s}
+.nav-links a:hover{color:var(--t1)}
+.btn-pill{background:var(--acc);color:#000;padding:.5rem 1.5rem;border-radius:100px;font-weight:700;font-size:.85rem;text-decoration:none;border:none;cursor:pointer;transition:all .2s;font-family:'Outfit',sans-serif;display:inline-block}
+.btn-pill:hover{background:#fff;transform:translateY(-1px)}
+
+/* ── HERO ── */
+#hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 2.5rem 5.5rem;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 80% 10%,rgba(204,255,0,.07) 0%,transparent 60%),radial-gradient(ellipse 60% 50% at 15% 80%,rgba(255,63,32,.05) 0%,transparent 60%),var(--bg)}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);background-size:72px 72px;mask-image:linear-gradient(to bottom,transparent 0%,black 25%,black 75%,transparent 100%)}
+.hero-c{position:relative;z-index:2;max-width:1100px}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(204,255,0,.1);border:1px solid rgba(204,255,0,.22);color:var(--acc);padding:.38rem 1rem;border-radius:100px;font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:2rem}
+.hero-badge::before{content:'';width:6px;height:6px;background:var(--acc);border-radius:50%;flex-shrink:0}
+.hero-h1{font-size:clamp(4.2rem,11vw,9.5rem);margin-bottom:1.5rem;color:var(--t1)}
+.hero-h1 .acc{color:var(--acc)}
+.hero-sub{font-size:clamp(.95rem,1.8vw,1.2rem);color:var(--t2);max-width:560px;line-height:1.75;margin-bottom:2.5rem;font-weight:300}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-ghost{background:transparent;color:var(--t1);padding:.88rem 2rem;border-radius:100px;font-weight:600;font-size:.93rem;text-decoration:none;border:1px solid var(--bd2);cursor:pointer;transition:all .25s;font-family:'Outfit',sans-serif;display:inline-block}
+.btn-ghost:hover{border-color:var(--t1);background:rgba(255,255,255,.05)}
+.btn-primary{padding:.88rem 2.2rem;font-size:.93rem}
+
+/* ── STATS ── */
+.statsbar{background:var(--s1);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);padding:1.6rem 2.5rem;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.stat-n{font-family:'Bebas Neue',sans-serif;font-size:2.8rem;color:var(--acc);line-height:1;text-align:center}
+.stat-l{font-size:.75rem;color:var(--t2);font-weight:600;text-transform:uppercase;letter-spacing:.09em;margin-top:.2rem;text-align:center}
+
+/* ── SECTION SHELL ── */
+.sec{padding:6rem 2.5rem;max-width:1200px;margin:0 auto}
+.sec-tag{display:inline-block;color:var(--acc);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;margin-bottom:.9rem}
+.sec-h{font-size:clamp(2.4rem,5vw,4rem);color:var(--t1);margin-bottom:1rem}
+.sec-sub{font-size:1.05rem;color:var(--t2);max-width:580px;line-height:1.72}
+
+/* ── PHILOSOPHY ── */
+.philo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.4rem;margin-top:3rem}
+.philo-card{background:var(--s1);border:1px solid var(--bd);border-radius:var(--rl);padding:2rem;position:relative;overflow:hidden;transition:all .3s;cursor:default}
+.philo-card:hover{border-color:var(--bd2);transform:translateY(-4px)}
+.philo-icon{font-size:2rem;margin-bottom:1rem;display:block}
+.philo-t{font-size:1.08rem;font-weight:600;margin-bottom:.65rem;color:var(--t1)}
+.philo-p{font-size:.9rem;color:var(--t2);line-height:1.7}
+.philo-line{position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.philo-card:hover .philo-line{transform:scaleX(1)}
+
+/* ── PLANS SECTION ── */
+#planes{padding:3rem 2.5rem 6rem;max-width:1320px;margin:0 auto}
+.plans-hdr{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:3rem;flex-wrap:wrap;gap:1.5rem}
+.filter-row{display:flex;gap:.5rem;flex-wrap:wrap}
+.fb{background:transparent;border:1px solid var(--bd2);color:var(--t2);padding:.38rem 1rem;border-radius:100px;font-size:.78rem;font-weight:600;cursor:pointer;transition:all .2s;font-family:'Outfit',sans-serif}
+.fb.on,.fb:hover{background:var(--acc);color:#000;border-color:var(--acc)}
+.plans-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:1.25rem}
+.pc{background:var(--s1);border:1px solid var(--bd);border-radius:var(--rl);padding:1.75rem;cursor:pointer;transition:all .3s;position:relative;overflow:hidden}
+.pc:hover{border-color:var(--bd2);transform:translateY(-4px);background:var(--s2)}
+.pc.feat{border-color:rgba(204,255,0,.28)}
+.pc.feat::before{content:'POPULAR';position:absolute;top:1.25rem;right:1.25rem;background:var(--acc);color:#000;font-size:.64rem;font-weight:700;letter-spacing:.1em;padding:.22rem .65rem;border-radius:100px}
+.p-icon{width:46px;height:46px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:1.2rem}
+.p-level{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.4rem}
+.p-name{font-size:1.22rem;font-weight:700;color:var(--t1);margin-bottom:.45rem;line-height:1.3}
+.p-tag{font-size:.85rem;color:var(--t2);margin-bottom:1.2rem;line-height:1.5}
+.p-meta{display:flex;gap:1.2rem;margin-bottom:1.4rem;flex-wrap:wrap}
+.p-mi{font-size:.78rem;color:var(--t3);display:flex;align-items:center;gap:.3rem}
+.p-bot{display:flex;align-items:center;justify-content:space-between;padding-top:1.2rem;border-top:1px solid var(--bd)}
+.p-price{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--t1);line-height:1}
+.p-period{font-size:.72rem;color:var(--t3);margin-top:.1rem;display:block}
+.p-cta{display:flex;align-items:center;gap:.4rem;background:var(--s3);border:1px solid var(--bd2);color:var(--t1);padding:.55rem 1.1rem;border-radius:100px;font-size:.82rem;font-weight:600;transition:all .2s;font-family:'Outfit',sans-serif}
+.pc:hover .p-cta{background:var(--acc);color:#000;border-color:var(--acc)}
+
+/* ── HOW IT WORKS ── */
+.how-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2rem;margin-top:3rem}
+.how-step{text-align:center}
+.how-n{font-family:'Bebas Neue',sans-serif;font-size:5rem;color:rgba(204,255,0,.1);line-height:1;margin-bottom:.3rem}
+.how-icon{width:50px;height:50px;border-radius:13px;background:var(--s1);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin:0 auto .9rem}
+.how-t{font-size:1rem;font-weight:600;color:var(--t1);margin-bottom:.4rem}
+.how-p{font-size:.85rem;color:var(--t2);line-height:1.65}
+
+/* ── QUOTE BANNER ── */
+.q-banner{background:var(--s1);border-radius:var(--rl);padding:4.5rem 3rem;margin:0 2.5rem;text-align:center;border:1px solid var(--bd);position:relative;overflow:hidden}
+.q-banner::before{content:'"';font-family:'Bebas Neue',sans-serif;font-size:22rem;color:rgba(204,255,0,.03);position:absolute;top:-5rem;left:1.5rem;line-height:1;pointer-events:none}
+.q-text{font-size:clamp(1.4rem,2.8vw,2.4rem);font-weight:600;color:var(--t1);max-width:800px;margin:0 auto 1.5rem;line-height:1.45;position:relative;z-index:1}
+.q-text .hi{color:var(--acc)}
+.q-author{color:var(--t2);font-size:.88rem;font-weight:500}
+
+/* ── FOOTER ── */
+footer{padding:3.5rem 2.5rem;display:grid;grid-template-columns:2fr 1fr 1fr;gap:3rem;max-width:1200px;margin:0 auto;border-top:1px solid var(--bd)}
+.f-brand{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:.12em;margin-bottom:.9rem}
+.f-brand em{color:var(--acc);font-style:normal}
+.f-desc{font-size:.86rem;color:var(--t2);line-height:1.72;max-width:270px}
+.f-col-t{font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;color:var(--t2);margin-bottom:1.2rem}
+.f-links{list-style:none;display:flex;flex-direction:column;gap:.7rem}
+.f-links a{color:var(--t2);text-decoration:none;font-size:.86rem;transition:color .2s}
+.f-links a:hover{color:var(--acc)}
+.f-copy{background:var(--bg);border-top:1px solid var(--bd);padding:1.4rem 2.5rem;text-align:center;font-size:.78rem;color:var(--t3)}
+
+/* ── ADMIN BANNER ── */
+#adminBanner{display:none;position:fixed;top:0;left:0;right:0;z-index:500;background:var(--acc);color:#000;text-align:center;padding:.6rem 1rem;font-size:.8rem;font-weight:700;letter-spacing:.1em;align-items:center;justify-content:center;gap:1rem}
+#adminBanner.show{display:flex}
+.ab-exit{background:rgba(0,0,0,.15);border:none;color:#000;padding:.2rem .9rem;border-radius:100px;cursor:pointer;font-family:'Outfit',sans-serif;font-size:.78rem;font-weight:700}
+
+/* ── MODAL ── */
+.m-overlay{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:300;display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s}
+.m-overlay.open{opacity:1;pointer-events:all}
+.modal{background:var(--s1);border:1px solid var(--bd2);border-radius:var(--rl) var(--rl) 0 0;width:100%;max-width:820px;max-height:92vh;overflow-y:auto;transform:translateY(50px);transition:transform .4s cubic-bezier(.16,1,.3,1)}
+.m-overlay.open .modal{transform:translateY(0)}
+.m-hdr{padding:1.5rem 2rem;border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--s1);z-index:10}
+.m-title{font-size:1.35rem;font-weight:700;color:var(--t1)}
+.m-close{width:34px;height:34px;border-radius:50%;background:var(--s2);border:1px solid var(--bd);color:var(--t2);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.1rem;transition:all .2s}
+.m-close:hover{background:var(--s3);color:var(--t1)}
+.m-body{padding:2rem}
+.m-tabs{display:flex;gap:0;margin-bottom:2rem;border-bottom:1px solid var(--bd)}
+.m-tab{padding:.7rem 1.5rem;font-size:.88rem;font-weight:500;color:var(--t2);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .2s;background:none;border-left:none;border-right:none;border-top:none;font-family:'Outfit',sans-serif}
+.m-tab.on{color:var(--acc);border-bottom-color:var(--acc)}
+.tab{display:none}.tab.on{display:block}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:2rem}
+.info-card{background:var(--s2);border-radius:var(--r);padding:1rem;text-align:center}
+.info-label{font-size:.7rem;color:var(--t3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.3rem}
+.info-val{font-size:.95rem;font-weight:600;color:var(--t1)}
+.inc-list{list-style:none;display:flex;flex-direction:column;gap:.7rem;margin-bottom:2rem}
+.inc-list li{display:flex;align-items:flex-start;gap:.75rem;font-size:.9rem;color:var(--t2);line-height:1.5}
+.inc-list li::before{content:'✓';min-width:20px;height:20px;border-radius:50%;background:rgba(204,255,0,.12);border:1px solid rgba(204,255,0,.25);display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:700;color:var(--acc);flex-shrink:0;margin-top:.1rem}
+.ex-list{display:flex;flex-direction:column;gap:.7rem}
+.ex-item{background:var(--s2);border:1px solid var(--bd);border-radius:var(--r);padding:1rem 1.2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;transition:all .2s}
+.ex-item:hover{border-color:var(--bd2)}
+.ex-info{flex:1;min-width:0}
+.ex-name{font-weight:600;font-size:.92rem;color:var(--t1);margin-bottom:.2rem}
+.ex-meta{font-size:.78rem;color:var(--t3)}
+.ex-muscle{display:inline-block;background:var(--s3);color:var(--t2);font-size:.68rem;padding:.15rem .55rem;border-radius:100px;margin-left:.5rem}
+.yt-btn{display:flex;align-items:center;gap:.35rem;padding:.42rem .85rem;border-radius:100px;font-size:.76rem;font-weight:600;cursor:pointer;transition:all .2s;border:1px solid;font-family:'Outfit',sans-serif;text-decoration:none;white-space:nowrap;flex-shrink:0}
+.yt-has{background:rgba(255,60,60,.1);border-color:rgba(255,60,60,.28);color:#ff7070}
+.yt-has:hover{background:rgba(255,60,60,.2);border-color:rgba(255,60,60,.5)}
+.yt-no{background:var(--s3);border-color:var(--bd);color:var(--t3);cursor:default}
+.yt-admin{background:rgba(204,255,0,.08);border-color:rgba(204,255,0,.25);color:var(--acc)}
+.yt-admin:hover{background:rgba(204,255,0,.15)}
+.nut-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem}
+.nut-block{background:var(--s2);border-radius:var(--r);padding:1.2rem}
+.nut-bt{font-weight:600;font-size:.88rem;margin-bottom:.75rem;color:var(--acc)}
+.nut-it{font-size:.83rem;color:var(--t2);padding:.3rem 0;border-bottom:1px solid var(--bd)}
+.nut-it:last-child{border-bottom:none}
+.mot-items{display:flex;flex-direction:column;gap:1rem}
+.mot-item{background:var(--s2);border-radius:var(--r);padding:1.25rem;border-left:3px solid var(--acc)}
+.mot-week{font-size:.7rem;color:var(--acc);font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.5rem}
+.mot-msg{font-size:.9rem;color:var(--t2);line-height:1.65;font-style:italic}
+.m-cta{background:var(--s2);border-top:1px solid var(--bd);padding:1.5rem 2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.m-price{font-family:'Bebas Neue',sans-serif;font-size:2.8rem;color:var(--t1);line-height:1}
+.m-period{font-size:.82rem;color:var(--t3);font-weight:400;display:block;margin-top:.1rem;font-family:'Outfit',sans-serif}
+.btn-buy{background:var(--acc);color:#000;padding:.9rem 2.5rem;border-radius:100px;font-weight:700;font-size:.95rem;border:none;cursor:pointer;transition:all .25s;font-family:'Outfit',sans-serif}
+.btn-buy:hover{background:#fff;transform:translateY(-1px)}
+.ex-helper{font-size:.82rem;color:var(--t3);margin-bottom:1.2rem;line-height:1.5}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--s3);border-radius:10px}
+@media(max-width:768px){
+  nav{padding:1rem 1.25rem}
+  .nav-links{display:none}
+  .statsbar{grid-template-columns:repeat(2,1fr)}
+  .sec{padding:4rem 1.25rem}
+  footer{grid-template-columns:1fr;gap:2rem}
+  .info-grid{grid-template-columns:repeat(2,1fr)}
+  .nut-grid{grid-template-columns:1fr}
+  .modal{max-height:95vh}
+  .q-banner{padding:3rem 1.5rem;margin:0 1rem}
+  .m-tab{padding:.6rem 1rem;font-size:.82rem}
+  #planes{padding:2rem 1.25rem 4rem}
+}
+</style>
+</head>
+<body>
+
+<!-- Admin Banner -->
+<div id="adminBanner">
+  ⚡ MODO ADMINISTRADOR — Haz clic en los botones de video para agregar/editar URLs de YouTube
+  <button class="ab-exit" onclick="exitAdmin()">✕ Salir</button>
+</div>
+
+<!-- Nav -->
+<nav>
+  <a href="#" class="logo">IMP<em>ULSE</em></a>
+  <ul class="nav-links">
+    <li><a href="#filosofia">Filosofía</a></li>
+    <li><a href="#planes">Planes</a></li>
+    <li><a href="#como-funciona">Cómo funciona</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+    <li><a href="#planes" class="btn-pill">Ver Planes</a></li>
+  </ul>
+</nav>
+
+<!-- Hero -->
+<section id="hero" style="padding-top:0;max-width:100%">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-c">
+    <div class="hero-badge">Entrenamiento · Nutrición · Motivación</div>
+    <h1 class="hero-h1 d">
+      ENCUENTRA<br>
+      TU <span class="acc">IMPULSO</span><br>
+      EVOLUCIONA
+    </h1>
+    <p class="hero-sub">
+      Planes de entrenamiento y nutrición para casa, gym, correr, Hyrox y más.
+      Diseñados para evolucionar — no solo para bajar de peso.
+    </p>
+    <div class="hero-btns">
+      <a href="#planes" class="btn-pill btn-primary">Explorar planes</a>
+      <a href="#filosofia" class="btn-ghost">Nuestra filosofía</a>
+    </div>
+  </div>
+</section>
+
+<!-- Stats -->
+<div class="statsbar">
+  <div><div class="stat-n d">11</div><div class="stat-l">Planes disponibles</div></div>
+  <div><div class="stat-n d">12</div><div class="stat-l">Semanas de progreso</div></div>
+  <div><div class="stat-n d">100%</div><div class="stat-l">Enfocado en ti</div></div>
+  <div><div class="stat-n d">∞</div><div class="stat-l">Motivación incluida</div></div>
+</div>
+
+<!-- Philosophy -->
+<section id="filosofia" class="sec">
+  <span class="sec-tag">Nuestra filosofía</span>
+  <h2 class="sec-h d">NO ES SOLO<br>EL FÍSICO</h2>
+  <p class="sec-sub">El ejercicio es una herramienta para transformar todos los aspectos de tu vida — no solo tu cuerpo. Eso es IMPULSE.</p>
+  <div class="philo-grid">
+    <div class="philo-card">
+      <span class="philo-icon">🧠</span>
+      <div class="philo-t">Mentalidad primero</div>
+      <p class="philo-p">Cada plan incluye mensajes motivacionales y herramientas mentales para que no te rindas cuando los días sean difíciles.</p>
+      <div class="philo-line"></div>
+    </div>
+    <div class="philo-card">
+      <span class="philo-icon">🌱</span>
+      <div class="philo-t">Progresión sostenible</div>
+      <p class="philo-p">Sin dietas extremas ni entrenamientos que te destruyen. Construimos hábitos que duran toda la vida, paso a paso.</p>
+      <div class="philo-line"></div>
+    </div>
+    <div class="philo-card">
+      <span class="philo-icon">🎯</span>
+      <div class="philo-t">Tu meta, tu camino</div>
+      <p class="philo-p">Cada plan está diseñado para un objetivo específico: desde tu primer 5K hasta un Hyrox, o simplemente sentirte mejor.</p>
+      <div class="philo-line"></div>
+    </div>
+    <div class="philo-card">
+      <span class="philo-icon">🍽️</span>
+      <div class="philo-t">Nutrición sin obsesión</div>
+      <p class="philo-p">Guías nutricionales prácticas y realistas. Comer bien no tiene que ser complicado ni restrictivo.</p>
+      <div class="philo-line"></div>
+    </div>
+    <div class="philo-card">
+      <span class="philo-icon">🎥</span>
+      <div class="philo-t">Videos de cada ejercicio</div>
+      <p class="philo-p">Cada movimiento tiene su video en YouTube para que sepas exactamente cómo ejecutarlo de forma segura y efectiva.</p>
+      <div class="philo-line"></div>
+    </div>
+    <div class="philo-card">
+      <span class="philo-icon">👥</span>
+      <div class="philo-t">Para todos</div>
+      <p class="philo-p">Desde adultos mayores hasta atletas avanzados. No importa tu punto de partida — hay un plan diseñado para ti.</p>
+      <div class="philo-line"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Plans -->
+<section id="planes">
+  <div class="plans-hdr">
+    <div>
+      <span class="sec-tag">Elige tu plan</span>
+      <h2 class="sec-h d">TODOS LOS<br>PLANES</h2>
+    </div>
+    <div class="filter-row">
+      <button class="fb on" data-f="all">Todos</button>
+      <button class="fb" data-f="gym">Gym / Casa</button>
+      <button class="fb" data-f="run">Correr</button>
+      <button class="fb" data-f="hybrid">Híbrido</button>
+      <button class="fb" data-f="special">Especiales</button>
+    </div>
+  </div>
+  <div class="plans-grid" id="plansGrid"></div>
+</section>
+
+<!-- How it works -->
+<section id="como-funciona" class="sec">
+  <span class="sec-tag">El proceso</span>
+  <h2 class="sec-h d">¿CÓMO<br>FUNCIONA?</h2>
+  <div class="how-grid">
+    <div class="how-step">
+      <div class="how-n d">01</div>
+      <div class="how-icon">🎯</div>
+      <div class="how-t">Elige tu plan</div>
+      <p class="how-p">Selecciona el que mejor se adapte a tus objetivos, nivel y estilo de vida.</p>
+    </div>
+    <div class="how-step">
+      <div class="how-n d">02</div>
+      <div class="how-icon">💳</div>
+      <div class="how-t">Realiza tu pago</div>
+      <p class="how-p">Proceso seguro. Acceso inmediato a todos los materiales de tu plan.</p>
+    </div>
+    <div class="how-step">
+      <div class="how-n d">03</div>
+      <div class="how-icon">📋</div>
+      <div class="how-t">Recibe tu plan</div>
+      <p class="how-p">Plan de entrenamiento + nutrición + acceso a todos los videos de ejercicios.</p>
+    </div>
+    <div class="how-step">
+      <div class="how-n d">04</div>
+      <div class="how-icon">🔥</div>
+      <div class="how-t">Empieza a evolucionar</div>
+      <p class="how-p">Sigue el plan semana a semana y observa cómo te conviertes en tu mejor versión.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Quote -->
+<div class="q-banner">
+  <p class="q-text">
+    "No entrenas para <span class="hi">verte diferente</span>. Entrenas para <span class="hi">ser diferente</span>. Más fuerte, más seguro, más vivo."
+  </p>
+  <p class="q-author">— La filosofía detrás de cada plan</p>
+</div>
+
+<!-- Footer -->
+<footer id="contacto">
+  <div>
+    <div class="f-brand">IMP<em>ULSE</em></div>
+    <p class="f-desc">Planes de entrenamiento y nutrición para convertirte en tu mejor versión. Sin excusas, sin extremos. Solo impulso.</p>
+  </div>
+  <div>
+    <div class="f-col-t">Planes</div>
+    <ul class="f-links">
+      <li><a href="#planes">Entrena en Casa</a></li>
+      <li><a href="#planes">Gym Completo</a></li>
+      <li><a href="#planes">Correr + Gym</a></li>
+      <li><a href="#planes">Primer Hyrox</a></li>
+      <li><a href="#planes">21K</a></li>
+    </ul>
+  </div>
+  <div>
+    <div class="f-col-t">Contacto</div>
+    <ul class="f-links">
+      <li><a href="mailto:hola@impulse.mx">hola@impulse.mx</a></li>
+      <li><a href="#">Instagram</a></li>
+      <li><a href="#">YouTube</a></li>
+      <li><a href="#">WhatsApp</a></li>
+    </ul>
+    <a href="#" id="adminLink" onclick="activarAdmin(event)" style="font-size:.72rem;color:var(--t3);margin-top:1.2rem;display:inline-block;transition:color .2s" onmouseover="this.style.color='var(--acc)'" onmouseout="this.style.color='var(--t3)'">⚙ Admin</a>
+  </div>
+</footer>
+<div class="f-copy">© 2025 IMPULSE — Todos los derechos reservados</div>
+
+<!-- Modal -->
+<div class="m-overlay" id="overlay">
+  <div class="modal">
+    <div class="m-hdr">
+      <div class="m-title" id="mTitle">Plan</div>
+      <button class="m-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="m-body">
+      <div class="m-tabs">
+        <button class="m-tab on" data-tab="desc">Descripción</button>
+        <button class="m-tab" data-tab="ex">Ejercicios</button>
+        <button class="m-tab" data-tab="nut">Nutrición</button>
+        <button class="m-tab" data-tab="mot">Motivación</button>
+      </div>
+
+      <div class="tab on" id="tab-desc">
+        <div class="info-grid" id="mInfoGrid"></div>
+        <p id="mDesc" style="color:var(--t2);line-height:1.75;margin-bottom:1.5rem;font-size:.93rem"></p>
+        <div style="font-weight:600;margin-bottom:1rem;font-size:.88rem;color:var(--t1)">¿Qué incluye?</div>
+        <ul class="inc-list" id="mInc"></ul>
+      </div>
+
+      <div class="tab" id="tab-ex">
+        <p class="ex-helper" id="exHelper">Muestra de los ejercicios incluidos en el plan. Haz clic en ▶ para ver el video demostrativo de cada movimiento.</p>
+        <div class="ex-list" id="exList"></div>
+        <div id="adminExportBar" style="display:none;margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid var(--bd);display:flex;gap:.75rem;flex-wrap:wrap;align-items:center">
+          <span style="font-size:.8rem;color:var(--t2);">Gestionar links:</span>
+          <button onclick="exportLinks()" style="background:var(--s3);border:1px solid var(--bd2);color:var(--t2);padding:.3rem .85rem;border-radius:100px;cursor:pointer;font-family:'Outfit',sans-serif;font-size:.78rem;font-weight:600">⬇ Exportar JSON</button>
+          <button onclick="importLinks()" style="background:var(--s3);border:1px solid var(--bd2);color:var(--t2);padding:.3rem .85rem;border-radius:100px;cursor:pointer;font-family:'Outfit',sans-serif;font-size:.78rem;font-weight:600">⬆ Importar JSON</button>
+        </div>
+      </div>
+
+      <div class="tab" id="tab-nut">
+        <p style="color:var(--t2);line-height:1.75;margin-bottom:1.5rem;font-size:.9rem">
+          Cada plan incluye una guía nutricional adaptada a tu objetivo. No se trata de pasar hambre — se trata de darle a tu cuerpo lo que necesita.
+        </p>
+        <div class="nut-grid">
+          <div class="nut-block">
+            <div class="nut-bt">🌅 Desayuno (ejemplo)</div>
+            <div class="nut-it">Avena con proteína + fruta</div>
+            <div class="nut-it">Huevos revueltos + tostadas integrales</div>
+            <div class="nut-it">Yogur griego + granola + miel</div>
+          </div>
+          <div class="nut-block">
+            <div class="nut-bt">🌞 Comida (ejemplo)</div>
+            <div class="nut-it">Pollo a la plancha + arroz + verduras</div>
+            <div class="nut-it">Salmón al horno + camote + ensalada</div>
+            <div class="nut-it">Carne magra + frijoles + tortillas</div>
+          </div>
+          <div class="nut-block">
+            <div class="nut-bt">🌙 Cena (ejemplo)</div>
+            <div class="nut-it">Sopa de verduras + proteína magra</div>
+            <div class="nut-it">Ensalada con atún o pollo</div>
+            <div class="nut-it">Tacos de pavo + guacamole</div>
+          </div>
+          <div class="nut-block">
+            <div class="nut-bt">🥤 Snacks saludables</div>
+            <div class="nut-it">Frutas de temporada</div>
+            <div class="nut-it">Nueces y almendras (1 puño)</div>
+            <div class="nut-it">Batido de proteína post-entreno</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab" id="tab-mot">
+        <p style="color:var(--t2);line-height:1.75;margin-bottom:1.5rem;font-size:.9rem">
+          Cada semana recibirás un mensaje motivacional pensado exactamente para el momento del proceso en que te encuentras.
+        </p>
+        <div class="mot-items">
+          <div class="mot-item"><div class="mot-week">Semana 1</div><p class="mot-msg">"El primer paso siempre es el más difícil. Pero ya lo diste. Ahora solo hay que seguir moviéndose, un día a la vez."</p></div>
+          <div class="mot-item"><div class="mot-week">Semana 3</div><p class="mot-msg">"Hay días que no querrás entrenar. Hazlo igual. No por motivación — por compromiso contigo mismo."</p></div>
+          <div class="mot-item"><div class="mot-week">Semana 6</div><p class="mot-msg">"Ya van seis semanas. Tu cuerpo cambió, pero más importante: tu mentalidad cambió. Eso es lo que no se puede ver pero es lo más valioso."</p></div>
+          <div class="mot-item"><div class="mot-week">Semana 9</div><p class="mot-msg">"Estás a tres semanas de ver el resultado de todo lo que construiste. No pares ahora. Las últimas semanas son donde ocurre la magia."</p></div>
+          <div class="mot-item"><div class="mot-week">Semana 12</div><p class="mot-msg">"Lo lograste. No el plan — la versión de ti mismo que nunca se rindió. Esto es solo el comienzo."</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="m-cta">
+      <div>
+        <div class="m-price d" id="mPrice">$299</div>
+        <span class="m-period" id="mPeriod">por mes</span>
+      </div>
+      <button class="btn-buy" id="buyBtn">Quiero este plan →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─────────────────────────────────────────
+// DATA
+// ─────────────────────────────────────────
+const PLANS = [
+  {
+    id:'casa', cat:'gym', feat:true,
+    name:'Entrena en Casa',
+    tag:'Transforma tu sala en tu gym personal. Sin equipo, sin excusas.',
+    level:'Todos los niveles', lc:'#4CAF50',
+    dur:'12 semanas', freq:'4 días / semana',
+    price:'$299', period:'por mes',
+    desc:'Un plan completo de entrenamiento con peso corporal y mínimo equipo, diseñado para que alcances tu mejor versión desde la comodidad de tu hogar. Incluye guía nutricional y motivación semanal.',
+    inc:['Plan de entrenamiento de 12 semanas','Guía nutricional completa','Videos demostrativos de cada ejercicio','Mensajes motivacionales semanales','Tabla de seguimiento de progreso','Soporte por WhatsApp'],
+    ex:[
+      {n:'Sentadilla con peso corporal',s:'4 series',r:'15 reps',m:'Piernas'},
+      {n:'Flexiones',s:'4 series',r:'10-15 reps',m:'Pecho / Tríceps'},
+      {n:'Plancha abdominal',s:'3 series',r:'45 seg',m:'Core'},
+      {n:'Zancadas en el lugar',s:'3 series',r:'12 reps/pierna',m:'Glúteos / Piernas'},
+      {n:'Hip Thrust sin peso',s:'4 series',r:'20 reps',m:'Glúteos'},
+      {n:'Burpees modificados',s:'3 series',r:'10 reps',m:'Full body'},
+      {n:'Superman (espalda baja)',s:'3 series',r:'15 reps',m:'Espalda baja'},
+      {n:'Movilidad y enfriamiento',s:'1 serie',r:'10 min',m:'Flexibilidad'}
+    ]
+  },
+  {
+    id:'gym', cat:'gym', feat:false,
+    name:'Gym Completo',
+    tag:'Rutinas estructuradas para maximizar tu tiempo en el gimnasio.',
+    level:'Principiante – Avanzado', lc:'#2196F3',
+    dur:'12 semanas', freq:'5 días / semana',
+    price:'$349', period:'por mes',
+    desc:'Plan periodizado con acceso a gym. Rutinas de fuerza, hipertrofia y acondicionamiento diseñadas para llevarte al siguiente nivel con progresión inteligente de cargas.',
+    inc:['Plan de entrenamiento periodizado de 12 semanas','Guía nutricional para ganancia o definición','Videos de técnica para cada ejercicio','Control de cargas y progresión semanal','Mensajes motivacionales semanales','Soporte por WhatsApp'],
+    ex:[
+      {n:'Sentadilla con barra',s:'5 series',r:'5 reps',m:'Piernas / Core'},
+      {n:'Press de banca',s:'4 series',r:'8-10 reps',m:'Pecho'},
+      {n:'Peso muerto convencional',s:'4 series',r:'5 reps',m:'Posterior completo'},
+      {n:'Jalón al pecho',s:'4 series',r:'10-12 reps',m:'Espalda / Bíceps'},
+      {n:'Press militar con barra',s:'4 series',r:'8-10 reps',m:'Hombros'},
+      {n:'Remo con barra',s:'4 series',r:'8-10 reps',m:'Espalda'},
+      {n:'Hip Thrust con barra',s:'4 series',r:'10-12 reps',m:'Glúteos'},
+      {n:'Face pull',s:'3 series',r:'15 reps',m:'Hombros / Manguito rotador'}
+    ]
+  },
+  {
+    id:'correr-gym', cat:'hybrid', feat:false,
+    name:'Híbrido: Correr + Gym',
+    tag:'La combinación perfecta de fuerza y resistencia cardiovascular.',
+    level:'Intermedio', lc:'#FF9800',
+    dur:'12 semanas', freq:'5 días / semana',
+    price:'$399', period:'por mes',
+    desc:'Programa híbrido que combina sesiones de carrera estructuradas con entrenamiento de fuerza en gym. Mejora tu rendimiento en ambos mundos sin sacrificar uno por el otro.',
+    inc:['Plan de carrera progresivo + plan de gym','Guía nutricional para atletas híbridos','Videos de técnica de carrera y gym','Plan de recuperación y movilidad','Mensajes motivacionales semanales','Soporte por WhatsApp'],
+    ex:[
+      {n:'Rodaje fácil',s:'1 sesión',r:'30-40 min',m:'Cardio / Resistencia'},
+      {n:'Intervalos de carrera (800m)',s:'6 repeticiones',r:'Ritmo alto',m:'Velocidad'},
+      {n:'Sentadilla búlgara',s:'4 series',r:'10 reps/pierna',m:'Glúteos / Cuádriceps'},
+      {n:'Peso muerto rumano',s:'4 series',r:'10-12 reps',m:'Isquiotibiales / Glúteos'},
+      {n:'Elevaciones de gemelos',s:'4 series',r:'15-20 reps',m:'Gemelos'},
+      {n:'Plancha lateral',s:'3 series',r:'30 seg/lado',m:'Core lateral'},
+      {n:'Fartlek (juego de velocidades)',s:'1 sesión',r:'45 min',m:'Resistencia mixta'},
+      {n:'Movilidad de cadera post-entreno',s:'1 serie',r:'10 min',m:'Flexibilidad'}
+    ]
+  },
+  {
+    id:'bici-gym', cat:'hybrid', feat:false,
+    name:'Híbrido: Bici + Gym',
+    tag:'Potencia en el ciclismo, fuerza en el gym. Un dúo imbatible.',
+    level:'Intermedio', lc:'#FF9800',
+    dur:'12 semanas', freq:'5 días / semana',
+    price:'$399', period:'por mes',
+    desc:'Plan diseñado para ciclistas que quieren mejorar su potencia en el pedal y prevenir lesiones a través del entrenamiento de fuerza complementario en gym.',
+    inc:['Plan de ciclismo periodizado + gym','Guía nutricional para ciclistas','Videos de ejercicios de fuerza específicos','Plan de flexibilidad y movilidad','Mensajes motivacionales semanales','Soporte por WhatsApp'],
+    ex:[
+      {n:'Sesión de bici zona 2 (enduro)',s:'1 sesión',r:'60-90 min',m:'Resistencia aeróbica'},
+      {n:'Intervalos en bici (VO2max)',s:'5 repeticiones',r:'4 min intenso / 4 suave',m:'Potencia'},
+      {n:'Prensa de pierna',s:'4 series',r:'10-12 reps',m:'Cuádriceps / Glúteos'},
+      {n:'Sentadilla hack',s:'4 series',r:'10 reps',m:'Piernas completas'},
+      {n:'Curl femoral',s:'3 series',r:'12-15 reps',m:'Isquiotibiales'},
+      {n:'Core estabilizador (Pallof press)',s:'3 series',r:'10 reps/lado',m:'Core'},
+      {n:'Extensión de cuádriceps',s:'3 series',r:'12-15 reps',m:'Cuádriceps'},
+      {n:'Estiramiento de flexores de cadera',s:'1 serie',r:'5 min',m:'Flexibilidad'}
+    ]
+  },
+  {
+    id:'hyrox', cat:'special', feat:true,
+    name:'Primer Hyrox',
+    tag:'Prepárate para cruzar la meta de tu primer Hyrox con fuerza y confianza.',
+    level:'Intermedio – Avanzado', lc:'#E91E63',
+    dur:'16 semanas', freq:'5-6 días / semana',
+    price:'$499', period:'por mes',
+    desc:'Preparación específica para Hyrox: las 8 estaciones + 8 km de carrera. Combinamos fuerza funcional, resistencia y práctica directa de cada movimiento de competición.',
+    inc:['Plan Hyrox de 16 semanas con fases','Entrenamiento específico de las 8 estaciones','Guía nutricional para rendimiento','Videos de cada movimiento de competición','Simulacros de carrera completa','Soporte por WhatsApp'],
+    ex:[
+      {n:'Sled Push (empuje de trineo)',s:'4 series',r:'20 metros',m:'Piernas / Core'},
+      {n:'Sled Pull (jalón de trineo)',s:'4 series',r:'20 metros',m:'Espalda / Piernas'},
+      {n:'Wall Ball',s:'4 series',r:'15 reps',m:'Full body'},
+      {n:'Burpee Broad Jump',s:'3 series',r:'10 reps',m:'Full body / Cardio'},
+      {n:'SkiErg',s:'3 series',r:'200 metros',m:'Espalda / Brazos / Core'},
+      {n:'Remo ergómetro (Rowing)',s:'3 series',r:'500 metros',m:'Full body / Cardio'},
+      {n:'Sandbag Lunges (saco de arena)',s:'3 series',r:'25 metros',m:'Piernas / Glúteos'},
+      {n:'Running intervals (800m)',s:'6 repeticiones',r:'Ritmo objetivo',m:'Resistencia de carrera'}
+    ]
+  },
+  {
+    id:'5k', cat:'run', feat:false,
+    name:'Tu Primer 5K',
+    tag:'Del sillón a tu primera línea de meta. ¡Sí se puede!',
+    level:'Principiante', lc:'#4CAF50',
+    dur:'8 semanas', freq:'3-4 días / semana',
+    price:'$249', period:'por mes',
+    desc:'Plan progresivo para quienes quieren correr sus primeros 5K. Semana a semana aumentamos el tiempo de carrera de forma segura, sin lesiones y con mucha motivación.',
+    inc:['Plan walk/run progresivo de 8 semanas','Guía de técnica de carrera para principiantes','Videos de calentamiento y enfriamiento','Guía nutricional básica para corredores','Mensajes motivacionales semanales','Soporte por WhatsApp'],
+    ex:[
+      {n:'Trote suave + caminata activa',s:'1 sesión',r:'25 min',m:'Cardio / Iniciación'},
+      {n:'Técnica de carrera: skipping',s:'3 series',r:'20 metros',m:'Técnica'},
+      {n:'Técnica de carrera: talón-glúteo',s:'3 series',r:'20 metros',m:'Técnica'},
+      {n:'Sentadilla con peso corporal',s:'3 series',r:'15 reps',m:'Fortalecimiento piernas'},
+      {n:'Zancadas',s:'3 series',r:'10 reps/pierna',m:'Glúteos / Piernas'},
+      {n:'Plancha abdominal',s:'3 series',r:'30 seg',m:'Core para correr'},
+      {n:'Carrera continua 5 min + caminata',s:'3 bloques',r:'Progresivo',m:'Resistencia'},
+      {n:'Estiramientos dinámicos post-carrera',s:'1 serie',r:'10 min',m:'Recuperación'}
+    ]
+  },
+  {
+    id:'10k', cat:'run', feat:false,
+    name:'Tu Primer 10K',
+    tag:'Dobla la distancia. Duplica la satisfacción.',
+    level:'Principiante – Intermedio', lc:'#03A9F4',
+    dur:'10 semanas', freq:'4 días / semana',
+    price:'$299', period:'por mes',
+    desc:'Listo para el siguiente desafío. Este plan te lleva a completar 10K con buen ritmo y sin lesiones, combinando rodajes, tempo y entrenamiento de fuerza complementario.',
+    inc:['Plan 10K de 10 semanas','Sesiones de rodaje base, tempo y fartlek','Entrenamiento de fuerza para corredores','Guía nutricional para corredores','Videos de técnica avanzada de carrera','Soporte por WhatsApp'],
+    ex:[
+      {n:'Rodaje base (zona 2)',s:'1 sesión',r:'45-55 min',m:'Resistencia aeróbica'},
+      {n:'Tempo run (ritmo umbral)',s:'1 sesión',r:'20-25 min',m:'Velocidad sostenida'},
+      {n:'Fartlek',s:'1 sesión',r:'40 min',m:'Resistencia mixta'},
+      {n:'Sentadilla con salto',s:'4 series',r:'10 reps',m:'Potencia de piernas'},
+      {n:'Peso muerto unilateral',s:'3 series',r:'10 reps/pierna',m:'Isquiotibiales / Equilibrio'},
+      {n:'Elevaciones de gemelos en escalón',s:'4 series',r:'20 reps',m:'Gemelos'},
+      {n:'Core antirotacional (Pallof press)',s:'3 series',r:'12 reps/lado',m:'Core para correr'},
+      {n:'Carrera larga semanal',s:'1 sesión',r:'Progresivo hasta 10K',m:'Resistencia completa'}
+    ]
+  },
+  {
+    id:'21k', cat:'run', feat:true,
+    name:'Tu Primer 21K',
+    tag:'Media maratón: el desafío que cambia la forma en que te ves a ti mismo.',
+    level:'Intermedio', lc:'#9C27B0',
+    dur:'14 semanas', freq:'5 días / semana',
+    price:'$449', period:'por mes',
+    desc:'Plan completo para tu primera media maratón. Construcción progresiva de kilometraje, fuerza específica para corredores y estrategia de carrera para el gran día.',
+    inc:['Plan 21K de 14 semanas con periodización','Rodaje largo, tempo, intervalos y recuperación','Fuerza funcional específica para corredores','Nutrición para carreras largas','Videos de técnica y ejercicios clave','Estrategia de carrera para el día del evento','Soporte por WhatsApp'],
+    ex:[
+      {n:'Rodaje largo progresivo',s:'1 sesión/sem',r:'Hasta 18-20K',m:'Resistencia de base'},
+      {n:'Carrera de ritmo (pace de meta)',s:'1 sesión',r:'10-14K',m:'Velocidad sostenida'},
+      {n:'Intervalos 1200m x 5',s:'5 repeticiones',r:'Ritmo 5K',m:'VO2max'},
+      {n:'Sentadilla goblet',s:'4 series',r:'12 reps',m:'Piernas / Core'},
+      {n:'Estocadas caminando con mancuerna',s:'3 series',r:'15 reps/pierna',m:'Glúteos / Cuádriceps'},
+      {n:'Peso muerto con mancuerna',s:'3 series',r:'12 reps',m:'Posterior completo'},
+      {n:'Core Dead Bug',s:'3 series',r:'10 reps',m:'Core estabilizador'},
+      {n:'Recuperación activa + foam roller',s:'1 sesión',r:'20 min',m:'Recuperación'}
+    ]
+  },
+  {
+    id:'mayores', cat:'special', feat:false,
+    name:'Movimiento sin Límites',
+    tag:'Para adultos mayores que quieren moverse mejor, sentirse bien y ganar fuerza.',
+    level:'Suave – Moderado', lc:'#FF7043',
+    dur:'12 semanas', freq:'3 días / semana',
+    price:'$249', period:'por mes',
+    desc:'Plan diseñado para adultos mayores de 55 años. Mejora el equilibrio, la fuerza funcional, la movilidad y la calidad de vida con ejercicios de bajo impacto y alta efectividad.',
+    inc:['Ejercicios de bajo impacto y alta efectividad','Guía de movilidad articular diaria','Videos demostrativos claros y detallados','Guía nutricional para adultos activos','Ejercicios de equilibrio y prevención de caídas','Soporte por WhatsApp'],
+    ex:[
+      {n:'Sentadilla asistida (a silla)',s:'3 series',r:'10-15 reps',m:'Piernas / Equilibrio'},
+      {n:'Caminata nórdica',s:'1 sesión',r:'20-30 min',m:'Cardio suave'},
+      {n:'Elevación de talones de pie',s:'3 series',r:'15 reps',m:'Gemelos / Equilibrio'},
+      {n:'Balance en una pierna',s:'3 series',r:'30 seg/lado',m:'Propiocepción'},
+      {n:'Movilidad de hombros con banda',s:'2 series',r:'10 reps',m:'Movilidad articular'},
+      {n:'Remo sentado con banda elástica',s:'3 series',r:'12-15 reps',m:'Espalda'},
+      {n:'Estiramiento guiado de cuerpo completo',s:'1 serie',r:'15 min',m:'Flexibilidad'},
+      {n:'Respiración y relajación',s:'1 serie',r:'5 min',m:'Bienestar'}
+    ]
+  },
+  {
+    id:'cero', cat:'special', feat:false,
+    name:'Empieza desde Cero',
+    tag:'Tu primer paso hacia una vida más activa. Sin juicios, a tu ritmo.',
+    level:'Principiante Absoluto', lc:'#009688',
+    dur:'8 semanas', freq:'3 días / semana',
+    price:'$199', period:'por mes',
+    desc:'Para quienes llevan mucho tiempo sin hacer ejercicio o nunca lo han practicado de forma regular. Suave, progresivo y motivador para arrancar tu transformación.',
+    inc:['Plan de ejercicio progresivo de 8 semanas','Ejercicios de bajo impacto y 100% seguros','Guía nutricional básica y sin complicaciones','Videos muy detallados para cada ejercicio','Mensajes motivacionales especialmente seleccionados','Soporte por WhatsApp'],
+    ex:[
+      {n:'Caminata activa',s:'1 sesión',r:'20-25 min',m:'Cardio suave / Inicio'},
+      {n:'Sentadilla asistida',s:'2 series',r:'10 reps',m:'Piernas'},
+      {n:'Flexión de rodillas (modificada)',s:'2 series',r:'8-10 reps',m:'Pecho / Brazos'},
+      {n:'Plancha de pared',s:'3 series',r:'20 seg',m:'Core básico'},
+      {n:'Estocada estática',s:'2 series',r:'8 reps/pierna',m:'Glúteos / Piernas'},
+      {n:'Movilidad general (círculos articulares)',s:'1 serie',r:'10 min',m:'Calentamiento'},
+      {n:'Estiramientos de cuerpo completo',s:'1 serie',r:'10 min',m:'Relajación'},
+      {n:'Respiración consciente',s:'1 serie',r:'5 min',m:'Bienestar mental'}
+    ]
+  },
+  {
+    id:'salud', cat:'special', feat:false,
+    name:'Salud & Energía',
+    tag:'Baja de peso de forma inteligente — sin matarte, sin obsesionarte, sin extremos.',
+    level:'Todos los niveles', lc:'#FF9800',
+    dur:'12 semanas', freq:'4 días / semana',
+    price:'$299', period:'por mes',
+    desc:'Plan para mejorar tu composición corporal, energía y bienestar general. Ejercicio de intensidad moderada + nutrición consciente = resultados reales y sostenibles.',
+    inc:['Plan de ejercicio de intensidad moderada','Guía nutricional para pérdida de grasa saludable','Videos de todos los ejercicios','Plan de comidas semanal con recetas','Mensajes de motivación y mentalidad','Soporte por WhatsApp'],
+    ex:[
+      {n:'Caminata o trote suave',s:'1 sesión',r:'30 min',m:'Cardio / Fat burn'},
+      {n:'Circuito funcional (6 ejercicios)',s:'3 rondas',r:'45 seg on / 15 off',m:'Full body / Metabolismo'},
+      {n:'Sentadilla goblet con mancuerna',s:'3 series',r:'12-15 reps',m:'Piernas / Core'},
+      {n:'Press de hombro con mancuernas',s:'3 series',r:'12 reps',m:'Hombros'},
+      {n:'Remo con banda elástica',s:'3 series',r:'15 reps',m:'Espalda'},
+      {n:'Planchas variadas (3 tipos)',s:'3 series',r:'30 seg c/u',m:'Core completo'},
+      {n:'HIIT suave sin saltos',s:'1 sesión',r:'20 min',m:'Cardio / Metabolismo'},
+      {n:'Yoga / movilidad activa',s:'1 sesión',r:'20 min',m:'Flexibilidad / Mente'}
+    ]
+  }
+];
+
+const CAT_ICONS = {gym:'🏋️',run:'🏃',hybrid:'⚡',special:'⭐'};
+
+// ─────────────────────────────────────────
+// LOCALSTORAGE
+// ─────────────────────────────────────────
+function getUrl(pid,idx){ return localStorage.getItem('yt_'+pid+'_'+idx)||'' }
+function setUrl(pid,idx,url){
+  if(url) localStorage.setItem('yt_'+pid+'_'+idx,url);
+  else localStorage.removeItem('yt_'+pid+'_'+idx);
+}
+
+// ─────────────────────────────────────────
+// RENDER PLANS
+// ─────────────────────────────────────────
+function renderPlans(filter){
+  filter=filter||'all';
+  const list = filter==='all' ? PLANS : PLANS.filter(p=>p.cat===filter);
+  document.getElementById('plansGrid').innerHTML = list.map(p=>`
+    <div class="pc ${p.feat?'feat':''}" onclick="openModal('${p.id}')">
+      <div class="p-icon" style="background:${p.lc}22">${CAT_ICONS[p.cat]||'🎯'}</div>
+      <div class="p-level" style="color:${p.lc}">${p.level}</div>
+      <div class="p-name">${p.name}</div>
+      <div class="p-tag">${p.tag}</div>
+      <div class="p-meta">
+        <span class="p-mi">⏱ ${p.dur}</span>
+        <span class="p-mi">📅 ${p.freq}</span>
+      </div>
+      <div class="p-bot">
+        <div>
+          <div class="p-price d">${p.price}</div>
+          <span class="p-period">${p.period}</span>
+        </div>
+        <div class="p-cta">Ver plan →</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ─────────────────────────────────────────
+// MODAL
+// ─────────────────────────────────────────
+let currentPlan = null;
+
+function openModal(pid){
+  const p = PLANS.find(x=>x.id===pid);
+  if(!p) return;
+  currentPlan = p;
+
+  document.getElementById('mTitle').textContent = p.name;
+  document.getElementById('mPrice').textContent = p.price;
+  document.getElementById('mPeriod').textContent = p.period;
+
+  document.getElementById('mInfoGrid').innerHTML = `
+    <div class="info-card"><div class="info-label">Duración</div><div class="info-val">${p.dur}</div></div>
+    <div class="info-card"><div class="info-label">Frecuencia</div><div class="info-val">${p.freq}</div></div>
+    <div class="info-card"><div class="info-label">Nivel</div><div class="info-val" style="font-size:.82rem">${p.level}</div></div>
+  `;
+  document.getElementById('mDesc').textContent = p.desc;
+  document.getElementById('mInc').innerHTML = p.inc.map(i=>`<li>${i}</li>`).join('');
+
+  renderExercises(p);
+  switchTab('desc');
+
+  document.getElementById('overlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function renderExercises(p){
+  const isAdmin = document.getElementById('adminBanner').classList.contains('show');
+  document.getElementById('adminExportBar').style.display = isAdmin ? 'flex' : 'none';
+
+  document.getElementById('exList').innerHTML = p.ex.map((ex,i)=>{
+    const url = getUrl(p.id,i);
+    let btn;
+    if(isAdmin){
+      btn=`<button class="yt-btn yt-admin" onclick="editUrl('${p.id}',${i},event)">${url?'✏️ Editar video':'➕ Añadir video'}</button>`;
+    } else if(url){
+      btn=`<a class="yt-btn yt-has" href="${url}" target="_blank" rel="noopener">▶ Ver video</a>`;
+    } else {
+      btn=`<span class="yt-btn yt-no">Próximamente</span>`;
+    }
+    return `<div class="ex-item">
+      <div class="ex-info">
+        <div class="ex-name">${ex.n}</div>
+        <div class="ex-meta">${ex.s} · ${ex.r}<span class="ex-muscle">${ex.m}</span></div>
+      </div>
+      ${btn}
+    </div>`;
+  }).join('');
+}
+
+function editUrl(pid,idx,e){
+  e.preventDefault(); e.stopPropagation();
+  const cur = getUrl(pid,idx);
+  const url = prompt('URL de YouTube para este ejercicio:\n(Deja en blanco para eliminar el video)',cur);
+  if(url===null) return;
+  setUrl(pid,idx,url.trim());
+  renderExercises(PLANS.find(p=>p.id===pid));
+}
+
+function closeModal(){
+  document.getElementById('overlay').classList.remove('open');
+  document.body.style.overflow='';
+  currentPlan=null;
+}
+
+function switchTab(t){
+  document.querySelectorAll('.m-tab').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
+  document.querySelectorAll('.tab').forEach(c=>c.classList.toggle('on',c.id==='tab-'+t));
+}
+
+// ─────────────────────────────────────────
+// ADMIN
+// ─────────────────────────────────────────
+function activarAdmin(e){
+  e.preventDefault();
+  const pin = prompt('PIN de administrador:');
+  // CAMBIA "1234" por tu propio PIN
+  if(pin==='1234'){
+    document.getElementById('adminBanner').classList.add('show');
+    if(currentPlan) renderExercises(currentPlan);
+  } else if(pin!==null){
+    alert('PIN incorrecto.');
+  }
+}
+
+function exitAdmin(){
+  document.getElementById('adminBanner').classList.remove('show');
+  if(currentPlan) renderExercises(currentPlan);
+}
+
+function exportLinks(){
+  const data={};
+  for(let i=0;i<localStorage.length;i++){
+    const k=localStorage.key(i);
+    if(k.startsWith('yt_')) data[k]=localStorage.getItem(k);
+  }
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='youtube-links.json';
+  a.click();
+}
+
+function importLinks(){
+  const input=document.createElement('input');
+  input.type='file'; input.accept='.json';
+  input.onchange=e=>{
+    const file=e.target.files[0];
+    if(!file) return;
+    const reader=new FileReader();
+    reader.onload=ev=>{
+      try{
+        const data=JSON.parse(ev.target.result);
+        Object.entries(data).forEach(([k,v])=>localStorage.setItem(k,v));
+        if(currentPlan) renderExercises(currentPlan);
+        alert('✅ Links importados correctamente.');
+      } catch(err){ alert('Error al importar. Verifica el archivo JSON.'); }
+    };
+    reader.readAsText(file);
+  };
+  input.click();
+}
+
+// ─────────────────────────────────────────
+// EVENT LISTENERS
+// ─────────────────────────────────────────
+document.getElementById('overlay').addEventListener('click',function(e){
+  if(e.target===this) closeModal();
+});
+document.querySelectorAll('.m-tab').forEach(b=>{
+  b.addEventListener('click',()=>switchTab(b.dataset.tab));
+});
+document.querySelectorAll('.fb').forEach(b=>{
+  b.addEventListener('click',function(){
+    document.querySelectorAll('.fb').forEach(x=>x.classList.remove('on'));
+    this.classList.add('on');
+    renderPlans(this.dataset.f);
+  });
+});
+document.getElementById('buyBtn').addEventListener('click',function(){
+  if(!currentPlan) return;
+  // ← CAMBIA el número por el tuyo (con código de país, sin +)
+  const gumroadLinks = {
+    'casa':       'https://impulsefitness.gumroad.com/l/entrena-en-casa',
+    'gym':        'https://impulsefitness.gumroad.com/l/gym-completo',
+    'correr-gym': 'https://impulsefitness.gumroad.com/l/hibrido-correr-gym',
+    'bici-gym':   'https://impulsefitness.gumroad.com/l/hibrido-bici-gym',
+    'hyrox':      'https://impulsefitness.gumroad.com/l/primer-hyrox',
+    '5k':         'https://impulsefitness.gumroad.com/l/primer-5k',
+    '10k':        'https://impulsefitness.gumroad.com/l/primer-10k',
+    '21k':        'https://impulsefitness.gumroad.com/l/primer-21k',
+    'mayores':    'https://impulsefitness.gumroad.com/l/movimiento-sin-limites',
+    'cero':       'https://impulsefitness.gumroad.com/l/empieza-desde-cero',
+    'salud':      'https://impulsefitness.gumroad.com/l/salud-y-energia'
+  };
+  const url = gumroadLinks[currentPlan.id];
+  if(url) window.open(url, '_blank');
+});
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeModal(); });
+
+// ─────────────────────────────────────────
+// INIT + ANIMATIONS
+// ─────────────────────────────────────────
+renderPlans();
+
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach(en=>{
+    if(en.isIntersecting){
+      en.target.style.opacity='1';
+      en.target.style.transform='translateY(0)';
+    }
+  });
+},{threshold:.08});
+
+document.querySelectorAll('.philo-card,.pc,.how-step').forEach(el=>{
+  el.style.opacity='0';
+  el.style.transform='translateY(22px)';
+  el.style.transition='opacity .5s ease, transform .5s ease';
+  io.observe(el);
+});
+</script>
+</body>
+</html>
